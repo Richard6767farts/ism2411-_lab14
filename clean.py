@@ -1,6 +1,4 @@
 """
-ISM2411 - Module 14 Lab: Clean a Messy Sales CSV
-
 Run from the repo root:
     python clean.py
 
@@ -122,13 +120,10 @@ print(f"Filling {df['quantity_sold'].isna().sum()} missing quantity_sold "
       f"values with mean = {qty_fill}")
 df["quantity_sold"] = df["quantity_sold"].fillna(qty_fill)
 
-# region / customer_id are labels, not numbers, so a mean makes no sense.
-# Mark them "Unknown" rather than drop: the sale and its revenue are
-# still real even if we don't know who or where.
+
 df["region"] = df["region"].fillna("Unknown")
 df["customer_id"] = df["customer_id"].fillna("Unknown")
-# (unit_price is still text here; its gaps are handled in Exercise 4
-#  right after it becomes a number.)
+
 
 print("Shape after:", df.shape)
 
